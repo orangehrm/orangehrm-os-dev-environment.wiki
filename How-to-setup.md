@@ -1,0 +1,120 @@
+## Prerequisites
+
+- Docker engine installed on the local machine ([Get docker](https://docs.docker.com/engine/installation/))
+- Recommended docker version 19.03.0 or upper
+- Recommended docker-compose version 1.25.0 ([Get docker compose](https://docs.docker.com/compose/install/))
+- Installed Git on the local machine ([Install Git Locally](https://git-scm.com/downloads)) 
+
+## Setting up Docker Dev Environment
+Make sure mentioned prerequisites are there in your host machine. 
+
+Clone the [OrangeHRM Open Source Development Environment](https://github.com/orangehrm/orangehrm-os-dev-environment) from Github. It is recommended to set up the environment in `~/Documents` directory, since rest of this guide follow working directory with respect to `~/Documents`.
+```bash
+git clone https://github.com/orangehrm/orangehrm-os-dev-environment
+```
+
+<br/>
+
+Go into the cloned directory
+```bash
+cd orangehrm-os-dev-environment
+```
+
+<br/>
+
+Make directory for document root 
+```bash
+mkdir HTML
+```
+
+<br/>
+
+Copy the file `.env.dist` to `.env` and change `LOCAL_SRC` parameter to path to your project path
+```bash
+cp .env.dist .env
+```
+Run `pwd` to get current location. (this output will use to define `LOCAL_SRC`.)
+Open `.env` file and edit `LOCAL_SRC` parameter. (e.g. `gedit .env`)
+Don't forgot to append /html the to end of the path got from pwd, i.e.
+```env
+LOCAL_SRC =/home/administrator/Documents/orangehrm-os-dev-environment/html
+# Or
+LOCAL_SRC =~/Documents/orangehrm-os-dev-environment/html
+```
+
+<br/>
+
+Open `/etc/hosts` file using vim or nano or gedit editor
+```bash
+sudo gedit /etc/hosts
+```
+
+Add this line to the file `127.0.0.1 php56 php70 php71 php72 php73 php74 php80`
+
+<br/>
+
+Build the latest Docker images locally (only necessary images)
+```bash
+docker-compose -f docker-compose.yml -f docker-compose-build.yml build nginx php-7.2 php-7.3 php-7.4
+```
+This will build Nginx, PHP 7.2, PHP 7.3, PHP 7.4 docker images.
+If you want php-5.6, php-7.0, php-7.1, php-8.0 also available.
+
+<br/>
+
+Start only required docker containers 
+```bash
+docker-compose up -d phpmyadmin php-7.2 php-7.3 php-7.4 mariadb104 mariadb105
+```
+Run `docker ps` to check running containers.
+
+Other available DB containers
+* mysql55
+* mysql56
+* mysql57
+* mariadb55
+* mariadb100
+* mariadb101
+* mariadb102
+* mariadb103
+
+Note: docker-compose commands should run within the docker developer environment directory (e.g. ~/Documents/orangehrm-os-dev-environment) 
+
+<br/>
+
+How to test the Docker environment
+Create file with name `index.php` in `~/Documents/orangehrm-os-dev-environment/html` directory and put below content into `index.php`. Access the `index.php` via the browser. [http://php72/index.php](http://php72/index.php), [http://php73/index.php](http://php73/index.php), [http://php74/index.php](http://php74/index.php).
+```php
+<?php
+echo 'PHP Version: ' . PHP_VERSION;
+$host = isset($_GET['host']) ? $_GET['host'] : 'mariadb105';
+$username = isset($_GET['user']) ? $_GET['user'] : 'root';
+$password = isset($_GET['pass']) ? $_GET['pass'] : 'root';
+$port = isset($_GET['port']) ? $_GET['port'] : '3306';
+$dsn = sprintf("mysql:host=%s;port=%s;charset=utf8mb4;", $host, $port);
+$conn = new PDO($dsn, $username, $password);
+echo '<br/>Database Connection Status: ' . $conn->getAttribute(PDO::ATTR_CONNECTION_STATUS);
+```
+
+<br/>
+
+You can log in to a docker container by executing the following command
+```bash
+docker exec -it <container name or ID> bash
+```
+
+<br/>
+
+Open phpMyAdmin [http://localhost:9092](http://localhost:9092)
+
+* Default username: root
+* Default password: root
+* Server choice: mariadb104 (select from dropdown)
+
+<br/>
+
+Additional Resources 
+* [Read More](https://github.com/orangehrm/orangehrm-os-dev-environment/tree/master#orangehrm-open-source-development-environment)
+* [Docker for Beginners](https://docker-curriculum.com/)
+
+
