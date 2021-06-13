@@ -13,6 +13,8 @@ Clone the [OrangeHRM Open Source Development Environment](https://github.com/ora
 git clone https://github.com/orangehrm/orangehrm-os-dev-environment
 ```
 
+<kbd><img src="./images/clone_os_dev_env.png" /></kbd>
+
 <br/>
 
 Go into the cloned directory
@@ -35,12 +37,19 @@ cp .env.dist .env
 ```
 Run `pwd` to get current location. (this output will use to define `LOCAL_SRC`.)
 Open `.env` file and edit `LOCAL_SRC` parameter. (e.g. `gedit .env`)
+
+<kbd><img src="./images/edit_env_file.png" /></kbd>
+
 Don't forgot to append /html the to end of the path got from pwd, i.e.
 ```env
 LOCAL_SRC =/home/administrator/Documents/orangehrm-os-dev-environment/html
 # Or
 LOCAL_SRC =~/Documents/orangehrm-os-dev-environment/html
 ```
+
+<kbd><img src="./images/local_path_from.png" /></kbd>
+<br/>
+<kbd><img src="./images/local_path_to.png" /></kbd>
 
 <br/>
 
@@ -49,7 +58,11 @@ Open `/etc/hosts` file using vim or nano or gedit editor
 sudo gedit /etc/hosts
 ```
 
+<kbd><img src="./images/open_etc_hosts.png" /></kbd>
+
 Add this line to the file `127.0.0.1 php56 php70 php71 php72 php73 php74 php80`
+
+<kbd><img src="./images/edit_etc_hosts.png" /></kbd>
 
 <br/>
 
@@ -67,6 +80,8 @@ Start only required docker containers
 docker-compose up -d phpmyadmin php-7.2 php-7.3 php-7.4 mariadb104 mariadb105
 ```
 Run `docker ps` to check running containers.
+
+<kbd><img src="./images/docker_ps.png" /></kbd>
 
 Other available DB containers
 * mysql55
@@ -102,6 +117,8 @@ You can log in to a docker container by executing the following command
 ```bash
 docker exec -it <container name or ID> bash
 ```
+
+<kbd><img src="./images/docker_exec.png" /></kbd>
 
 <br/>
 
