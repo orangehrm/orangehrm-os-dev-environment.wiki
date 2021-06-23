@@ -26,7 +26,7 @@ cd orangehrm-os-dev-environment
 
 Make directory for document root 
 ```bash
-mkdir HTML
+mkdir html
 ```
 
 <br/>
