@@ -71,7 +71,8 @@ Build the latest Docker images locally (only necessary images)
 docker-compose -f docker-compose.yml -f docker-compose-build.yml build nginx php-7.2 php-7.3 php-7.4
 ```
 This will build Nginx, PHP 7.2, PHP 7.3, PHP 7.4 docker images.
-If you want php-5.6, php-7.0, php-7.1, php-8.0 also available.
+
+If you want `php-5.6`, `php-7.0`, `php-7.1`, `php-8.0`, `php-8.1` also available.
 
 <br/>
 
