@@ -60,7 +60,7 @@ sudo gedit /etc/hosts
 
 <kbd><img src="./images/open_etc_hosts.png" /></kbd>
 
-Add this line to the file `127.0.0.1 php56 php70 php71 php72 php73 php74 php80`
+Add this line to the file `127.0.0.1 php56 php70 php71 php72 php73 php74 php80 php81`
 
 <kbd><img src="./images/edit_etc_hosts.png" /></kbd>
 
@@ -87,11 +87,14 @@ Other available DB containers
 * mysql55
 * mysql56
 * mysql57
+* mysql80
 * mariadb55
 * mariadb100
 * mariadb101
 * mariadb102
 * mariadb103
+* mariadb106
+* mariadb107
 
 Note: docker-compose commands should run within the docker developer environment directory (e.g. ~/Documents/orangehrm-os-dev-environment) 
 
