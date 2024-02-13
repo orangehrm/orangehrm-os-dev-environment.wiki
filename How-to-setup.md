@@ -6,9 +6,9 @@
 - Installed Git on the local machine ([Install Git Locally](https://git-scm.com/downloads)) 
 
 ## Setting up Docker Dev Environment
-Make sure mentioned prerequisites are there in your host machine. 
+> **Install the prerequisites given above before continuing.**
 
-Clone the [OrangeHRM Open Source Development Environment](https://github.com/orangehrm/orangehrm-os-dev-environment) from Github. It is recommended to set up the environment in `~/Documents` directory, since rest of this guide follow working directory with respect to `~/Documents`.
+Clone this repository. We recommend placing the cloned repo in your `~/Documents` directory (the rest of this guide is written assuming you did so).
 ```bash
 git clone https://github.com/orangehrm/orangehrm-os-dev-environment
 ```
@@ -17,26 +17,26 @@ git clone https://github.com/orangehrm/orangehrm-os-dev-environment
 
 <br/>
 
-Go into the cloned directory
+Go into the cloned directory.
 ```bash
 cd orangehrm-os-dev-environment
 ```
 
 <br/>
 
-Make directory for document root 
+Make a directory for the document root. 
 ```bash
 mkdir html
 ```
 
 <br/>
 
-Copy the file `.env.dist` to `.env` and change `LOCAL_SRC` parameter to path to your project path
+Copy the file `.env.dist` to `.env` and change the `LOCAL_SRC` parameter to your project's path.
 ```bash
 cp .env.dist .env
 ```
-Run `pwd` to get current location. (this output will use to define `LOCAL_SRC`.)
-Open `.env` file and edit `LOCAL_SRC` parameter. (e.g. `gedit .env`)
+Run `pwd` to get the current directory. (use this output to define `LOCAL_SRC`.)
+Open `.env` file and edit the `LOCAL_SRC` parameter. (e.g. `gedit .env`)
 
 <kbd><img src="./images/edit_env_file.png" /></kbd>
 
@@ -60,7 +60,7 @@ sudo gedit /etc/hosts
 
 <kbd><img src="./images/open_etc_hosts.png" /></kbd>
 
-Add this line to the file `127.0.0.1 php56 php70 php71 php72 php73 php74 php80 php81`
+Add this line to the file `127.0.0.1 php56 php70 php71 php72 php73 php74 php80 php81 php82 php83`
 
 <kbd><img src="./images/edit_etc_hosts.png" /></kbd>
 
@@ -68,19 +68,22 @@ Add this line to the file `127.0.0.1 php56 php70 php71 php72 php73 php74 php80 p
 
 Build the latest Docker images locally (only necessary images)
 ```bash
-docker-compose -f docker-compose.yml -f docker-compose-build.yml build nginx php-7.2 php-7.3 php-7.4
+docker compose build nginx php-7.4 php-8.0 php-8.1 php-8.2 php-8.3
 ```
-This will build Nginx, PHP 7.2, PHP 7.3, PHP 7.4 docker images.
+This will build Nginx, PHP 7.4 - 8.3 docker images.
 
-If you want `php-5.6`, `php-7.0`, `php-7.1`, `php-8.0`, `php-8.1` also available.
+If you want to build legacy containers, pass `docker-compose-legacy-services.yml` using `-f`
+```shell
+docker compose -f docker-compose-legacy-services.yml build php-5.6 php-7.0 php-7.1. php-7.2 php-7.3
+```
 
 <br/>
 
-Start only required docker containers 
+Start only the containers you require.
 ```bash
-docker-compose up -d phpmyadmin php-7.2 php-7.3 php-7.4 mariadb104 mariadb105
+docker-compose up -d phpmyadmin php-7.4 php-8.2 mariadb104 mariadb105
 ```
-Run `docker ps` to check running containers.
+Run `docker ps` to check the running containers.
 
 <kbd><img src="./images/docker_ps.png" /></kbd>
 
@@ -89,6 +92,8 @@ Other available DB containers
 * mysql56
 * mysql57
 * mysql80
+* mysql81
+* mysql82
 * mariadb55
 * mariadb100
 * mariadb101
@@ -96,13 +101,19 @@ Other available DB containers
 * mariadb103
 * mariadb106
 * mariadb107
+* mariadb108
+* mariadb109
+* mariadb1010
+* mariadb1011
+* mariadb110
+* mariadb111
+* mariadb112
 
-Note: docker-compose commands should run within the docker developer environment directory (e.g. ~/Documents/orangehrm-os-dev-environment) 
+Note: `docker compose` commands should run within the docker developer environment directory (e.g. ~/Documents/orangehrm-os-dev-environment)
 
-<br/>
+## How to test the Docker environment
 
-How to test the Docker environment
-Create file with name `index.php` in `~/Documents/orangehrm-os-dev-environment/html` directory and put below content into `index.php`. Access the `index.php` via the browser. [http://php72/index.php](http://php72/index.php), [http://php73/index.php](http://php73/index.php), [http://php74/index.php](http://php74/index.php).
+Create a file named `index.php` in `~/Documents/orangehrm-os-dev-environment/html`, and include the following content.
 ```php
 <?php
 echo 'PHP Version: ' . PHP_VERSION;
@@ -115,16 +126,21 @@ $conn = new PDO($dsn, $username, $password);
 echo '<br/>Database Connection Status: ' . $conn->getAttribute(PDO::ATTR_CONNECTION_STATUS);
 ```
 
-<br/>
+Try to access `index.php` via the browser. 
+* [http://php74/index.php](http://php74/index.php) 
+* [http://php80/index.php](http://php80/index.php) 
+* [http://php81/index.php](http://php81/index.php)
+* [http://php82/index.php](http://php82/index.php)
+* [http://php83/index.php](http://php83/index.php)
 
-You can log in to a docker container by executing the following command
+## How to Log In to the Docker Container
 ```bash
 docker exec -it <container name or ID> bash
 ```
 
 <kbd><img src="./images/docker_exec.png" /></kbd>
 
-<br/>
+## How to access the database
 
 Open phpMyAdmin [http://localhost:9092](http://localhost:9092)
 
@@ -137,5 +153,3 @@ Open phpMyAdmin [http://localhost:9092](http://localhost:9092)
 Additional Resources 
 * [Read More](https://github.com/orangehrm/orangehrm-os-dev-environment/tree/master#orangehrm-open-source-development-environment)
 * [Docker for Beginners](https://docker-curriculum.com/)
-
-
